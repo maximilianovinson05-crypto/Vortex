@@ -450,7 +450,7 @@
     }
 
     /* ============================================================
-       PANTALLAS OVERLAY, REGISTRO DE JUGADOR Y LEADERBOARD
+       PANTALLAS OVERLAY, AUTENTICACIÓN Y LEADERBOARD
        ============================================================ */
     .overlay {
       position: fixed;
@@ -504,7 +504,7 @@
       color: var(--muted);
     }
 
-    /* TARJETA DE REGISTRO / PERFIL DE JUGADOR */
+    /* TARJETA DE ACCESO (CREAR CUENTA / INICIAR SESIÓN) Y PERFIL */
     .player-card {
       width: 100%;
       max-width: 440px;
@@ -512,7 +512,7 @@
       padding: 12px 14px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: rgba(5, 10, 20, 0.82);
+      background: rgba(5, 10, 20, 0.84);
     }
 
     .player-card.hidden,
@@ -520,36 +520,66 @@
       display: none !important;
     }
 
-    .auth-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 8px;
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding: 3px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(0, 245, 255, 0.16);
     }
 
-    .auth-row {
+    .auth-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .auth-tab.active {
+      background: rgba(0, 245, 255, 0.16);
+      border-color: rgba(0, 245, 255, 0.45);
+      color: var(--cyan);
+    }
+
+    .auth-fields {
       display: flex;
+      flex-direction: column;
       gap: 8px;
       width: 100%;
     }
 
     .auth-input {
-      flex: 1 1 auto;
+      width: 100%;
       min-width: 0;
-      height: 44px;
+      height: 42px;
       padding: 0 12px;
       border-radius: 6px;
       border: 1.5px solid rgba(0, 245, 255, 0.35);
       background: rgba(10, 18, 34, 0.95);
       color: var(--text);
       font-family: inherit;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       outline: none;
+    }
+
+    .auth-input::placeholder {
+      color: rgba(138, 164, 189, 0.58);
+      font-weight: 400;
     }
 
     .auth-input:focus {
@@ -562,10 +592,58 @@
       box-shadow: 0 0 0 2px rgba(255, 46, 99, 0.22);
     }
 
+    .pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .pass-wrap .auth-input {
+      padding-right: 44px;
+    }
+
+    .pass-toggle {
+      position: absolute;
+      right: 4px;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 5px;
+      background: transparent;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .pass-toggle:hover,
+    .pass-toggle.is-shown {
+      color: var(--cyan);
+    }
+
+    .pass-toggle svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+
+    .auth-submit-btn {
+      width: 100%;
+      margin-top: 2px;
+    }
+
     .auth-msg {
       margin-top: 8px;
       min-height: 16px;
-      font-size: 11.5px;
+      font-size: 11px;
       line-height: 1.35;
       color: var(--muted);
     }
@@ -614,22 +692,24 @@
 
     .mini-link-btn {
       appearance: none;
-      border: 1px solid rgba(138, 164, 189, 0.35);
-      background: rgba(138, 164, 189, 0.08);
-      color: var(--muted);
+      border: 1px solid rgba(255, 46, 99, 0.42);
+      background: rgba(255, 46, 99, 0.1);
+      color: #ff9bb3;
       font-family: inherit;
       font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 7px 10px;
+      padding: 8px 11px;
       border-radius: 5px;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .mini-link-btn:hover {
-      color: var(--text);
-      border-color: var(--text);
+      color: #ffffff;
+      border-color: var(--pink);
+      background: rgba(255, 46, 99, 0.24);
     }
 
     .controls-grid {
@@ -921,22 +1001,21 @@
 
     /* Compactar overlays en pantallas muy bajas (móvil en horizontal) */
     @media (max-height: 460px) {
-      .title { font-size: 24px; margin-bottom: 2px; }
-      .subtitle { margin-bottom: 8px; font-size: 10.5px; }
-      .player-card { margin-bottom: 8px; padding: 8px 10px; }
-      .controls-grid { margin-bottom: 8px; padding: 7px 10px; gap: 3px 10px; }
-      .stats-grid { margin-bottom: 8px; padding: 7px 8px; }
-      .lb-scroll { max-height: 120px; }
+      .title { font-size: 22px; margin-bottom: 2px; }
+      .subtitle { margin-bottom: 6px; font-size: 10px; }
+      .player-card { margin-bottom: 6px; padding: 8px 10px; }
+      .auth-tabs { margin-bottom: 6px; }
+      .auth-input { height: 36px; font-size: 13px; }
+      .controls-grid { margin-bottom: 6px; padding: 6px 10px; gap: 3px 10px; }
+      .stats-grid { margin-bottom: 6px; padding: 7px 8px; }
+      .lb-scroll { max-height: 115px; }
       #leaderboardOverlay .lb-scroll { max-height: 185px; }
-      .hint { margin-top: 6px; }
+      .hint { margin-top: 5px; }
     }
 
     @media (max-width: 420px) {
       .stats-grid {
         grid-template-columns: repeat(2, 1fr);
-      }
-      .auth-row {
-        flex-direction: column;
       }
     }
   </style>
@@ -1006,26 +1085,45 @@
         <h1 class="title">VORTEX</h1>
         <p class="subtitle">Shooter de esquive arcade · Ranking global</p>
 
-        <!-- FORMULARIO DE REGISTRO (SIN USUARIO ACTIVO) -->
-        <div id="registerCard" class="player-card">
-          <label class="auth-label" for="usernameInput">Elegí tu nombre único de jugador</label>
-          <div class="auth-row">
+        <!-- TARJETA DE ACCESO (CREAR CUENTA / INICIAR SESIÓN) -->
+        <div id="authCard" class="player-card">
+          <div class="auth-tabs" role="tablist">
+            <button id="tabRegister" class="auth-tab active" type="button" role="tab" aria-selected="true">Crear cuenta</button>
+            <button id="tabLogin" class="auth-tab" type="button" role="tab" aria-selected="false">Iniciar sesión</button>
+          </div>
+          <div class="auth-fields">
             <input
               id="usernameInput"
               class="auth-input"
               type="text"
               maxlength="16"
-              autocomplete="off"
+              autocomplete="username"
               autocapitalize="off"
               spellcheck="false"
-              placeholder="Ej: Nova_99"
+              placeholder="Nombre de usuario (3-16)"
             />
-            <button id="btnRegister" class="menu-btn" type="button">Confirmar</button>
+            <div class="pass-wrap">
+              <input
+                id="passwordInput"
+                class="auth-input"
+                type="password"
+                maxlength="32"
+                autocomplete="new-password"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="Contraseña (4-32 caracteres)"
+              />
+              <button id="btnTogglePass" class="pass-toggle" type="button" aria-label="Mostrar u ocultar contraseña" title="Mostrar / ocultar contraseña">
+                <svg id="iconEyeOpen" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <svg id="iconEyeClosed" viewBox="0 0 24 24" style="display:none;"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.8 21.8 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+              </button>
+            </div>
+            <button id="btnAuthSubmit" class="menu-btn auth-submit-btn" type="button">Crear cuenta</button>
           </div>
-          <div id="authMsg" class="auth-msg">3 a 16 caracteres: letras, números, - o _</div>
+          <div id="authMsg" class="auth-msg">Usuario: 3-16 (letras, números, - o _) · Clave: 4-32</div>
         </div>
 
-        <!-- PERFIL ACTIVO (YA REGISTRADO) -->
+        <!-- PERFIL ACTIVO (SESIÓN INICIADA) -->
         <div id="profileCard" class="player-card hidden">
           <div class="profile-row">
             <div class="profile-info">
@@ -1033,7 +1131,7 @@
               <div id="profileName" class="profile-name">-</div>
               <div id="profileBest" class="profile-best">Mejor puntaje: 0</div>
             </div>
-            <button id="btnChangeUser" class="mini-link-btn" type="button">Cambiar usuario</button>
+            <button id="btnLogout" class="mini-link-btn" type="button">Cerrar sesión</button>
           </div>
         </div>
 
@@ -1171,12 +1269,12 @@
       // ============================================================
       // CONFIGURACIÓN DE SUPABASE (PEGÁ ÚNICAMENTE ESTOS 2 VALORES)
       // - SUPABASE_URL: "https://tu-proyecto.supabase.co"
-      // - SUPABASE_KEY: tu clave pública "sb_publishable_..." (o legacy "eyJ...")
+      // - SUPABASE_KEY: "sb_publishable_6vCqJC-V4PWfd9gQDwTwyw_uVj_eONX"
       // Si se dejan vacías, el juego activa automáticamente el modo
       // local con localStorage para pruebas inmediatas.
       // ============================================================
       const SUPABASE_URL = "https://hvhvbntlpoiidtgocwwi.supabase.co";
-      const SUPABASE_KEY = "sb_publishable_6vCqJC-V4PWfd9gQDwTwyw_uVj_eONX";
+      const SUPABASE_KEY = "";
 
       const SUPABASE_BASE = SUPABASE_URL.trim().replace(/\/+$/, "");
       const SUPABASE_CLEAN_KEY = SUPABASE_KEY.trim();
@@ -1189,10 +1287,12 @@
       const IS_ONLINE = Boolean(SUPABASE_BASE && SUPABASE_CLEAN_KEY && !IS_SECRET_KEY_MISTAKE);
 
       const SESSION_STORAGE_KEY = IS_ONLINE
-        ? "vortex_player_session_online_v1"
-        : "vortex_player_session_local_v1";
-      const LOCAL_LB_STORAGE_KEY = "vortex_local_leaderboard_v1";
+        ? "vortex_player_session_online_v2"
+        : "vortex_player_session_local_v2";
+      const LOCAL_LB_STORAGE_KEY = "vortex_local_leaderboard_v2";
       const USERNAME_REGEX = /^[A-Za-z0-9_-]{3,16}$/;
+      const PASS_MIN_LEN = 4;
+      const PASS_MAX_LEN = 32;
       const FETCH_TIMEOUT_MS = 8500;
 
       // ============================================================
@@ -1242,14 +1342,20 @@
       const pauseOverlay = document.getElementById("pauseOverlay");
       const gameOverOverlay = document.getElementById("gameOverOverlay");
 
-      const registerCard = document.getElementById("registerCard");
+      const authCard = document.getElementById("authCard");
       const profileCard = document.getElementById("profileCard");
+      const tabRegister = document.getElementById("tabRegister");
+      const tabLogin = document.getElementById("tabLogin");
       const usernameInput = document.getElementById("usernameInput");
-      const btnRegister = document.getElementById("btnRegister");
+      const passwordInput = document.getElementById("passwordInput");
+      const btnTogglePass = document.getElementById("btnTogglePass");
+      const iconEyeOpen = document.getElementById("iconEyeOpen");
+      const iconEyeClosed = document.getElementById("iconEyeClosed");
+      const btnAuthSubmit = document.getElementById("btnAuthSubmit");
       const authMsgEl = document.getElementById("authMsg");
       const profileNameEl = document.getElementById("profileName");
       const profileBestEl = document.getElementById("profileBest");
-      const btnChangeUser = document.getElementById("btnChangeUser");
+      const btnLogout = document.getElementById("btnLogout");
       const titleModeHintEl = document.getElementById("titleModeHint");
 
       const btnStart = document.getElementById("btnStart");
@@ -1299,10 +1405,12 @@
       const modalLbPinnedBodyEl = document.getElementById("modalLbPinnedBody");
 
       // ============================================================
-      // GESTIÓN DE SESIÓN, REGISTRO ÚNICO Y RANKING (SUPABASE / LOCAL)
+      // AUTENTICACIÓN (REGISTRO + LOGIN CON CONTRASEÑA) Y RANKING
       // ============================================================
       let playerSession = null; // { username, normalized_name, player_token, best_score, best_wave, last_rank }
-      let isRegistering = false;
+      let authMode = "register"; // "register" | "login"
+      let isAuthBusy = false;
+      let isPasswordVisible = false;
       let isLeaderboardModalOpen = false;
       let gameOverSyncSeq = 0;
       let modalLbSeq = 0;
@@ -1424,17 +1532,26 @@
         }
       }
 
-      async function apiRegisterPlayer(rawName) {
-        const clean = rawName.trim();
-        if (!USERNAME_REGEX.test(clean)) {
+      async function apiRegisterPlayer(rawName, rawPassword) {
+        const cleanUser = rawName.trim();
+        const cleanPass = rawPassword.trim();
+
+        if (!USERNAME_REGEX.test(cleanUser)) {
           return {
             ok: false,
             code: "invalid_format",
             message: "Usá entre 3 y 16 caracteres (letras, números, - o _)."
           };
         }
+        if (cleanPass.length < PASS_MIN_LEN || cleanPass.length > PASS_MAX_LEN) {
+          return {
+            ok: false,
+            code: "invalid_password",
+            message: "La contraseña debe tener entre 4 y 32 caracteres."
+          };
+        }
 
-        const normalized = clean.toLowerCase();
+        const normalized = cleanUser.toLowerCase();
         const token = generatePlayerToken();
 
         if (!IS_ONLINE) {
@@ -1448,8 +1565,9 @@
             };
           }
           rows.push({
-            username: clean,
+            username: cleanUser,
             normalized_name: normalized,
+            password: cleanPass,
             player_token: token,
             score: 0,
             wave: 1,
@@ -1459,7 +1577,7 @@
           writeLocalLeaderboard(rows);
           return {
             ok: true,
-            username: clean,
+            username: cleanUser,
             normalized_name: normalized,
             player_token: token,
             best_score: 0,
@@ -1468,7 +1586,8 @@
         }
 
         const data = await supabaseRpc("register_player", {
-          p_username: clean,
+          p_username: cleanUser,
+          p_password: cleanPass,
           p_token: token
         });
 
@@ -1482,11 +1601,68 @@
 
         return {
           ok: true,
-          username: data.username || clean,
+          username: data.username || cleanUser,
           normalized_name: data.normalized_name || normalized,
           player_token: token,
           best_score: Number(data.best_score) || 0,
-          best_wave: 1
+          best_wave: Number(data.best_wave) || 1
+        };
+      }
+
+      async function apiLoginPlayer(rawName, rawPassword) {
+        const cleanUser = rawName.trim();
+        const cleanPass = rawPassword.trim();
+
+        if (!cleanUser || !cleanPass) {
+          return {
+            ok: false,
+            code: "missing_fields",
+            message: "Ingresá tu nombre de usuario y contraseña."
+          };
+        }
+
+        const normalized = cleanUser.toLowerCase();
+
+        if (!IS_ONLINE) {
+          const rows = readLocalLeaderboard();
+          const row = rows.find((r) => r.normalized_name === normalized);
+          if (!row || !row.password || row.password !== cleanPass) {
+            return {
+              ok: false,
+              code: "invalid_credentials",
+              message: "Usuario o contraseña incorrectos. Acceso denegado."
+            };
+          }
+          return {
+            ok: true,
+            username: row.username,
+            normalized_name: row.normalized_name,
+            player_token: row.player_token,
+            best_score: Number(row.score) || 0,
+            best_wave: Number(row.wave) || 1
+          };
+        }
+
+        const data = await supabaseRpc("login_player", {
+          p_username: cleanUser,
+          p_password: cleanPass
+        });
+
+        if (!data || !data.ok) {
+          return {
+            ok: false,
+            code: (data && data.code) || "invalid_credentials",
+            message: (data && data.message) || "Usuario o contraseña incorrectos. Acceso denegado."
+          };
+        }
+
+        return {
+          ok: true,
+          username: data.username,
+          normalized_name: data.normalized_name,
+          player_token: data.player_token,
+          best_score: Number(data.best_score) || 0,
+          best_wave: Number(data.best_wave) || 1
         };
       }
 
@@ -1495,20 +1671,11 @@
 
         if (!IS_ONLINE) {
           const rows = readLocalLeaderboard();
-          let row = rows.find(
+          const row = rows.find(
             (r) => r.normalized_name === session.normalized_name && r.player_token === session.player_token
           );
           if (!row) {
-            row = {
-              username: session.username,
-              normalized_name: session.normalized_name,
-              player_token: session.player_token,
-              score: session.best_score || 0,
-              wave: session.best_wave || 1,
-              max_combo: 1,
-              updated_at: Date.now()
-            };
-            rows.push(row);
+            return { ok: false, code: "unauthorized" };
           }
 
           let improved = false;
@@ -1589,7 +1756,6 @@
         };
       }
 
-      // Render seguro de tabla de clasificación (100% textContent, 0 innerHTML con datos de usuario)
       function buildLeaderboardRow(entry, isMe) {
         const tr = document.createElement("tr");
         if (entry.rank === 1) tr.classList.add("top-1");
@@ -1653,16 +1819,55 @@
         }
       }
 
-      function setAuthMessage(text, kind) {
+      function getDefaultAuthHint() {
+        return authMode === "register"
+          ? "Usuario: 3-16 (letras, números, - o _) · Clave: 4-32"
+          : "Ingresá tu usuario y contraseña de una cuenta existente";
+      }
+
+      function setAuthMessage(text, kind, highlightField) {
         authMsgEl.textContent = text;
         authMsgEl.classList.remove("error", "ok");
         usernameInput.classList.remove("has-error");
+        passwordInput.classList.remove("has-error");
+
         if (kind === "error") {
           authMsgEl.classList.add("error");
-          usernameInput.classList.add("has-error");
+          if (highlightField === "user") {
+            usernameInput.classList.add("has-error");
+          } else if (highlightField === "pass") {
+            passwordInput.classList.add("has-error");
+          } else {
+            usernameInput.classList.add("has-error");
+            passwordInput.classList.add("has-error");
+          }
         } else if (kind === "ok") {
           authMsgEl.classList.add("ok");
         }
+      }
+
+      function setAuthMode(mode) {
+        authMode = mode === "login" ? "login" : "register";
+        const isLogin = authMode === "login";
+
+        tabRegister.classList.toggle("active", !isLogin);
+        tabLogin.classList.toggle("active", isLogin);
+        tabRegister.setAttribute("aria-selected", String(!isLogin));
+        tabLogin.setAttribute("aria-selected", String(isLogin));
+
+        passwordInput.setAttribute("autocomplete", isLogin ? "current-password" : "new-password");
+        passwordInput.placeholder = isLogin ? "Tu contraseña" : "Elegí una contraseña (4-32)";
+        if (!isAuthBusy) {
+          btnAuthSubmit.textContent = isLogin ? "Iniciar sesión" : "Crear cuenta";
+        }
+        setAuthMessage(getDefaultAuthHint(), "");
+      }
+
+      function syncPasswordVisibilityUI() {
+        passwordInput.type = isPasswordVisible ? "text" : "password";
+        btnTogglePass.classList.toggle("is-shown", isPasswordVisible);
+        iconEyeOpen.style.display = isPasswordVisible ? "none" : "block";
+        iconEyeClosed.style.display = isPasswordVisible ? "block" : "none";
       }
 
       function syncAuthUI() {
@@ -1676,41 +1881,84 @@
           : "MODO LOCAL (agregá tus claves de Supabase para ranking global)";
 
         if (playerSession) {
-          registerCard.classList.add("hidden");
+          authCard.classList.add("hidden");
           profileCard.classList.remove("hidden");
           profileNameEl.textContent = playerSession.username;
           profileBestEl.textContent = "Mejor puntaje: " + playerSession.best_score.toLocaleString("es-AR");
           btnStart.disabled = false;
         } else {
-          registerCard.classList.remove("hidden");
+          authCard.classList.remove("hidden");
           profileCard.classList.add("hidden");
           btnStart.disabled = true;
         }
       }
 
-      async function handleRegisterSubmit() {
-        if (isRegistering) return;
+      async function handleAuthSubmit() {
+        if (isAuthBusy) return;
         initAudio();
 
-        const raw = usernameInput.value;
-        const clean = raw.trim();
-        if (!USERNAME_REGEX.test(clean)) {
-          setAuthMessage("Usá entre 3 y 16 caracteres (letras, números, - o _).", "error");
-          usernameInput.focus();
-          return;
+        const rawUser = usernameInput.value;
+        const rawPass = passwordInput.value;
+        const cleanUser = rawUser.trim();
+        const cleanPass = rawPass.trim();
+
+        if (authMode === "register") {
+          if (!USERNAME_REGEX.test(cleanUser)) {
+            setAuthMessage("Usá entre 3 y 16 caracteres (letras, números, - o _).", "error", "user");
+            usernameInput.focus();
+            return;
+          }
+          if (cleanPass.length < PASS_MIN_LEN || cleanPass.length > PASS_MAX_LEN) {
+            setAuthMessage("La contraseña debe tener entre 4 y 32 caracteres.", "error", "pass");
+            passwordInput.focus();
+            return;
+          }
+        } else {
+          if (!cleanUser) {
+            setAuthMessage("Ingresá tu nombre de usuario.", "error", "user");
+            usernameInput.focus();
+            return;
+          }
+          if (!cleanPass) {
+            setAuthMessage("Ingresá tu contraseña.", "error", "pass");
+            passwordInput.focus();
+            return;
+          }
         }
 
-        isRegistering = true;
-        btnRegister.disabled = true;
-        btnRegister.textContent = "Verificando...";
-        setAuthMessage("Verificando disponibilidad...", "");
+        isAuthBusy = true;
+        btnAuthSubmit.disabled = true;
+        tabRegister.disabled = true;
+        tabLogin.disabled = true;
+        btnAuthSubmit.textContent = authMode === "register" ? "Creando cuenta..." : "Validando...";
+        setAuthMessage(
+          authMode === "register" ? "Verificando disponibilidad..." : "Validando credenciales...",
+          ""
+        );
 
         try {
-          const result = await apiRegisterPlayer(clean);
+          const result = authMode === "register"
+            ? await apiRegisterPlayer(cleanUser, cleanPass)
+            : await apiLoginPlayer(cleanUser, cleanPass);
+
           if (!result.ok) {
-            setAuthMessage(result.message || "Nombre de usuario no disponible, intente con otro.", "error");
-            usernameInput.focus();
-            usernameInput.select();
+            const field = result.code === "taken" || result.code === "invalid_format"
+              ? "user"
+              : (result.code === "invalid_password" ? "pass" : "both");
+            setAuthMessage(
+              result.message || (authMode === "register"
+                ? "Nombre de usuario no disponible, intente con otro."
+                : "Usuario o contraseña incorrectos. Acceso denegado."),
+              "error",
+              field
+            );
+            if (field === "pass") {
+              passwordInput.focus();
+              passwordInput.select();
+            } else {
+              usernameInput.focus();
+              usernameInput.select();
+            }
             return;
           }
 
@@ -1722,15 +1970,24 @@
             best_wave: result.best_wave || 1,
             last_rank: null
           });
+
           usernameInput.value = "";
-          setAuthMessage("Nombre registrado con éxito.", "ok");
+          passwordInput.value = "";
+          isPasswordVisible = false;
+          syncPasswordVisibilityUI();
+          setAuthMessage(
+            authMode === "register" ? "Cuenta creada con éxito." : "Sesión iniciada correctamente.",
+            "ok"
+          );
           syncAuthUI();
         } catch (_) {
-          setAuthMessage("No se pudo conectar con el servidor. Revisá tu conexión e intentá otra vez.", "error");
+          setAuthMessage("No se pudo conectar con el servidor. Revisá tu conexión e intentá otra vez.", "error", "both");
         } finally {
-          isRegistering = false;
-          btnRegister.disabled = false;
-          btnRegister.textContent = "Confirmar";
+          isAuthBusy = false;
+          btnAuthSubmit.disabled = false;
+          tabRegister.disabled = false;
+          tabLogin.disabled = false;
+          btnAuthSubmit.textContent = authMode === "login" ? "Iniciar sesión" : "Crear cuenta";
         }
       }
 
@@ -1752,6 +2009,12 @@
           if (data.me) {
             modalLbStatusEl.textContent =
               "Tu posición actual: #" + data.me.rank + " de " + data.total_players;
+            if (playerSession && data.me.score > playerSession.best_score) {
+              playerSession.best_score = data.me.score;
+              playerSession.best_wave = data.me.wave || playerSession.best_wave;
+              saveSession(playerSession);
+              syncAuthUI();
+            }
           } else {
             modalLbStatusEl.textContent =
               "Jugadores registrados: " + data.total_players;
@@ -2875,7 +3138,7 @@
         if (!playerSession) {
           gameState = STATE_TITLE;
           syncOverlays();
-          setAuthMessage("Elegí un nombre de jugador antes de empezar.", "error");
+          setAuthMessage("Creá una cuenta o iniciá sesión para jugar.", "error", "user");
           usernameInput.focus();
           return;
         }
@@ -4258,29 +4521,66 @@
         if (code) keys[code] = false;
       });
 
+      // Eventos de autenticación (pestañas, inputs, mostrar/ocultar clave y logout)
+      tabRegister.addEventListener("click", () => {
+        if (isAuthBusy) return;
+        initAudio();
+        setAuthMode("register");
+      });
+
+      tabLogin.addEventListener("click", () => {
+        if (isAuthBusy) return;
+        initAudio();
+        setAuthMode("login");
+      });
+
+      btnTogglePass.addEventListener("click", () => {
+        isPasswordVisible = !isPasswordVisible;
+        syncPasswordVisibilityUI();
+        passwordInput.focus();
+      });
+
       usernameInput.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
           e.preventDefault();
-          handleRegisterSubmit();
+          if (passwordInput.value.trim().length > 0) {
+            handleAuthSubmit();
+          } else {
+            passwordInput.focus();
+          }
         }
       });
 
-      usernameInput.addEventListener("input", () => {
+      passwordInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          handleAuthSubmit();
+        }
+      });
+
+      const clearAuthErrorOnType = () => {
         if (authMsgEl.classList.contains("error")) {
-          setAuthMessage("3 a 16 caracteres: letras, números, - o _", "");
+          setAuthMessage(getDefaultAuthHint(), "");
         }
-      });
+      };
+      usernameInput.addEventListener("input", clearAuthErrorOnType);
+      passwordInput.addEventListener("input", clearAuthErrorOnType);
 
-      btnRegister.addEventListener("click", handleRegisterSubmit);
+      btnAuthSubmit.addEventListener("click", handleAuthSubmit);
 
-      btnChangeUser.addEventListener("click", () => {
+      btnLogout.addEventListener("click", () => {
         initAudio();
         saveSession(null);
-        setAuthMessage("3 a 16 caracteres: letras, números, - o _", "");
+        usernameInput.value = "";
+        passwordInput.value = "";
+        isPasswordVisible = false;
+        syncPasswordVisibilityUI();
+        setAuthMode("login");
         syncAuthUI();
         usernameInput.focus();
       });
 
+      // Mouse (PC)
       canvas.addEventListener("pointermove", (e) => {
         if (e.pointerType !== "mouse") return;
         lastAimSource = "mouse";
@@ -4424,6 +4724,8 @@
       // ARRANQUE INICIAL
       // ============================================================
       playerSession = loadSession();
+      setAuthMode("register");
+      syncPasswordVisibilityUI();
       syncAutoFireUI();
       syncMuteUI();
       syncTouchVisibilityUI();

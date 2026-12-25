@@ -974,4 +974,38 @@ button.menu-btn.danger:hover:not(:disabled) {
 
 button.menu-btn.amber {
   border-color: var(--amber);
-  background: rgba(255, 183,
+  background: rgba(255, 183, 3, 0.14);
+  color: var(--amber);
+}
+
+button.menu-btn.amber:hover:not(:disabled) {
+  background: rgba(255, 183, 3, 0.26);
+  box-shadow: 0 0 14px rgba(255, 183, 3, 0.35);
+}
+
+.hint {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+/* Compactar overlays en pantallas muy bajas (móvil en horizontal) */
+@media (max-height: 460px) {
+  .title { font-size: 22px; margin-bottom: 2px; }
+  .subtitle { margin-bottom: 6px; font-size: 10px; }
+  .player-card { margin-bottom: 6px; padding: 8px 10px; }
+  .auth-tabs { margin-bottom: 6px; }
+  .auth-input { height: 36px; font-size: 13px; }
+  .controls-grid { margin-bottom: 6px; padding: 6px 10px; gap: 3px 10px; }
+  .stats-grid { margin-bottom: 6px; padding: 7px 8px; }
+  .lb-scroll { max-height: 115px; }
+  #leaderboardOverlay .lb-scroll { max-height: 185px; }
+  .hint { margin-top: 5px; }
+}
+
+@media (max-width: 420px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

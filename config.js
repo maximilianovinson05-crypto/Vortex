@@ -8,8 +8,8 @@
   // Si se dejan vacías, el juego activa automáticamente el modo
   // local con localStorage para pruebas inmediatas.
   // ============================================================
-  const SUPABASE_URL = "";
-  const SUPABASE_KEY = "";
+  const SUPABASE_URL = "https://hvhvbntlpoiidtgocwwi.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_6vCqJC-V4PWfd9gQDwTwyw_uVj_eONX";
 
   const SUPABASE_BASE = SUPABASE_URL.trim().replace(/\/+$/, "");
   const SUPABASE_CLEAN_KEY = SUPABASE_KEY.trim();

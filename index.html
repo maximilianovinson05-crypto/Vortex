@@ -10,10 +10,14 @@
   <script defer src="./config.js"></script>
   <script defer src="./audio.js"></script>
   <script defer src="./api.js"></script>
+  <script defer src="./ui.js"></script>
   <script defer src="./game.js"></script>
 </head>
 <body>
   <div id="app" class="is-landscape">
+    <!-- AVISO FLOTANTE DE SINCRONIZACIÓN OFFLINE -->
+    <div id="syncToast" class="sync-toast hidden" role="status" aria-live="polite"></div>
+
     <!-- BARRA DE UTILIDADES -->
     <div id="topBar">
       <div class="bar-group">
@@ -26,9 +30,15 @@
         </button>
       </div>
       <div class="bar-group">
-        <button id="btnUtilMute" class="util-btn" aria-label="Audio" title="Mutear / Activar SFX [M]">
-          <svg id="iconSoundOn" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"></path></svg>
+        <button id="btnUtilFullscreen" class="util-btn" aria-label="Pantalla completa" title="Pantalla completa">
+          <svg id="iconFsEnter" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+          <svg id="iconFsExit" viewBox="0 0 24 24" style="display:none;"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+        </button>
+        <button id="btnUtilMute" class="util-btn" aria-label="Audio" title="Audio: SFX + Música [M]">
+          <svg id="iconSoundAll" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"></path></svg>
+          <svg id="iconSoundSfx" viewBox="0 0 24 24" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg>
           <svg id="iconSoundOff" viewBox="0 0 24 24" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+          <span id="muteBadge" class="util-badge">ALL</span>
         </button>
         <button id="btnUtilTouch" class="util-btn" aria-label="Controles táctiles" title="Mostrar / Ocultar controles táctiles [T]">
           <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"></rect><line x1="6" y1="12" x2="10" y2="12"></line><line x1="8" y1="10" x2="8" y2="14"></line><circle cx="15.5" cy="11" r="0.8" fill="currentColor"></circle><circle cx="18" cy="13" r="0.8" fill="currentColor"></circle></svg>
@@ -47,12 +57,14 @@
     <div id="touchDock" aria-label="Controles táctiles">
       <div class="touch-side touch-left">
         <button id="btnTouchAuto" class="touch-action-btn" type="button">AUTO: OFF</button>
-        <div class="joy-wrap">
-          <div id="joyLeft" class="joy-base">
-            <div class="joy-crosshair"></div>
-            <div id="joyLeftKnob" class="joy-knob"></div>
+        <div id="joyZoneLeft" class="joy-zone">
+          <div class="joy-wrap">
+            <div id="joyLeft" class="joy-base">
+              <div class="joy-crosshair"></div>
+              <div id="joyLeftKnob" class="joy-knob"></div>
+            </div>
+            <span class="joy-label">MOVER</span>
           </div>
-          <span class="joy-label">MOVER</span>
         </div>
       </div>
 
@@ -61,12 +73,14 @@
           <span id="dashFill" class="dash-fill"></span>
           <span id="dashText" class="btn-text">DASH</span>
         </button>
-        <div class="joy-wrap">
-          <div id="joyRight" class="joy-base aim-stick">
-            <div class="joy-crosshair"></div>
-            <div id="joyRightKnob" class="joy-knob"></div>
+        <div id="joyZoneRight" class="joy-zone">
+          <div class="joy-wrap">
+            <div id="joyRight" class="joy-base aim-stick">
+              <div class="joy-crosshair"></div>
+              <div id="joyRightKnob" class="joy-knob"></div>
+            </div>
+            <span class="joy-label">APUNTAR / DISPARAR</span>
           </div>
-          <span class="joy-label">APUNTAR / DISPARAR</span>
         </div>
       </div>
     </div>
@@ -75,7 +89,7 @@
     <div id="titleOverlay" class="overlay">
       <div class="overlay-inner">
         <h1 class="title">VORTEX</h1>
-        <p class="subtitle">Shooter de esquive arcade · Ranking global</p>
+        <p class="subtitle">Shooter de esquive arcade · Roguelite · Ranking global</p>
 
         <!-- TARJETA DE ACCESO (CREAR CUENTA / INICIAR SESIÓN) -->
         <div id="authCard" class="player-card">
@@ -125,14 +139,19 @@
             </div>
             <button id="btnLogout" class="mini-link-btn" type="button">Cerrar sesión</button>
           </div>
+          <div id="profileStats" class="profile-stats-row">
+            <span>Oleada: <b>W1</b></span>
+            <span>Partidas: <b>0</b></span>
+            <span>Grazes: <b>0</b></span>
+          </div>
         </div>
 
         <div class="controls-grid">
           <div><b>PC: WASD / Flechas</b> · Mover</div>
           <div><b>Móvil: Stick Izq.</b> · Mover 360°</div>
-          <div><b>PC: Mouse + Clic</b> · Disparar</div>
+          <div><b>PC: Mouse + Clic</b> · Manual (+15%)</div>
           <div><b>Móvil: Stick Der.</b> · Apuntar + Fuego</div>
-          <div><b>Espacio / DASH</b> · Invulnerable</div>
+          <div><b>Espacio / DASH</b> · Phase a balas</div>
           <div><b>F / AUTO</b> · Auto-fuego + Auto-aim</div>
         </div>
 
@@ -153,7 +172,13 @@
         <div class="lb-panel">
           <div class="lb-head">
             <span class="lb-title">Top 10 Jugadores</span>
-            <span id="modalLbMode" class="lb-mode-pill">GLOBAL</span>
+            <div class="lb-head-right">
+              <div class="lb-period-tabs" role="tablist">
+                <button id="modalTabAll" class="lb-period-btn active" type="button" role="tab" aria-selected="true">Histórico</button>
+                <button id="modalTabWeekly" class="lb-period-btn" type="button" role="tab" aria-selected="false">Semanal</button>
+              </div>
+              <span id="modalLbMode" class="lb-mode-pill">GLOBAL</span>
+            </div>
           </div>
           <div id="modalLbStatus" class="lb-status">Cargando ranking...</div>
           <div class="lb-scroll">
@@ -164,6 +189,7 @@
                   <th>Jugador</th>
                   <th class="num">Puntaje</th>
                   <th class="num">Oleada</th>
+                  <th class="num">Combo</th>
                 </tr>
               </thead>
               <tbody id="modalLbBody"></tbody>
@@ -179,6 +205,16 @@
           <button id="btnModalLbRefresh" class="menu-btn secondary" type="button">Actualizar</button>
           <button id="btnModalLbClose" class="menu-btn" type="button">Volver</button>
         </div>
+      </div>
+    </div>
+
+    <!-- SELECCIÓN DE MEJORA ROGUELITE (TRAS DERROTAR JEFE) -->
+    <div id="upgradeOverlay" class="overlay hidden">
+      <div class="overlay-inner upgrade-inner">
+        <div id="upgradeWaveTag" class="badge">SECTOR ASEGURADO · JEFE DERROTADO</div>
+        <h2 class="title upgrade-title">MEJORA DE NAVE</h2>
+        <p class="subtitle">Elegí 1 módulo permanente para esta partida (Clic, Toque o teclas 1 / 2 / 3)</p>
+        <div id="upgradeCards" class="upgrade-grid"></div>
       </div>
     </div>
 
@@ -223,7 +259,13 @@
         <div class="lb-panel">
           <div class="lb-head">
             <span class="lb-title">Tabla de clasificación</span>
-            <span id="goLbMode" class="lb-mode-pill">GLOBAL</span>
+            <div class="lb-head-right">
+              <div class="lb-period-tabs" role="tablist">
+                <button id="goTabAll" class="lb-period-btn active" type="button" role="tab" aria-selected="true">Histórico</button>
+                <button id="goTabWeekly" class="lb-period-btn" type="button" role="tab" aria-selected="false">Semanal</button>
+              </div>
+              <span id="goLbMode" class="lb-mode-pill">GLOBAL</span>
+            </div>
           </div>
           <div id="goLbStatus" class="lb-status">Actualizando ranking...</div>
           <div class="lb-scroll">
@@ -234,6 +276,7 @@
                   <th>Jugador</th>
                   <th class="num">Puntaje</th>
                   <th class="num">Oleada</th>
+                  <th class="num">Combo</th>
                 </tr>
               </thead>
               <tbody id="goLbBody"></tbody>
